@@ -1,0 +1,7 @@
+.agents/
+.claude/
+testsprite_tests/
+skills-lock.json
+documento innova requerimientos.docx
+node_modules/
+.env

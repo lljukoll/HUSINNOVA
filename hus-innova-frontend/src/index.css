@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --background: 220 15% 93%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 210 80% 42%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 210 80% 42%;
+    --radius: 0.5rem;
+    --success: 142 76% 36%;
+    --warning: 38 92% 50%;
+  }
+
+  .dark {
+    --background: 0 0% 10%;
+    --foreground: 0 0% 90%;
+    --card: 0 0% 14%;
+    --card-foreground: 0 0% 90%;
+    --popover: 0 0% 14%;
+    --popover-foreground: 0 0% 90%;
+    --primary: 210 88% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 19%;
+    --secondary-foreground: 0 0% 90%;
+    --muted: 0 0% 17%;
+    --muted-foreground: 0 0% 55%;
+    --accent: 0 0% 19%;
+    --accent-foreground: 0 0% 90%;
+    --destructive: 0 68% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 210 88% 58%;
+    --success: 142 65% 44%;
+    --warning: 38 92% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-[hsl(var(--border))];
+  }
+
+  body {
+    @apply bg-[hsl(var(--background))] text-[hsl(var(--foreground))];
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    margin: 0;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+}
+
+/* Dark mode: convert hardcoded bg-white cards/surfaces to themed card background */
+.dark .bg-white {
+  background-color: hsl(var(--card)) !important;
+  color: hsl(var(--card-foreground));
+}
+
+/* Dark mode: remap light tint utilities (bg-{color}-50/100) used by status badges,
+   info banners and stat panels so they don't appear as bright washed-out blocks.
+   Each tint becomes a semi-transparent overlay of the same hue on the dark surface. */
+.dark .bg-gray-50    { background-color: hsl(0 0% 16%) !important; }
+.dark .bg-gray-100   { background-color: hsl(0 0% 19%) !important; }
+
+.dark .bg-blue-50    { background-color: hsl(210 50% 18%) !important; }
+.dark .bg-blue-100   { background-color: hsl(210 55% 22%) !important; }
+.dark .bg-blue-50\/50 { background-color: hsl(210 50% 17% / 0.55) !important; }
+
+.dark .bg-yellow-50  { background-color: hsl(45 55% 18%) !important; }
+.dark .bg-yellow-100 { background-color: hsl(45 60% 22%) !important; }
+
+.dark .bg-amber-50   { background-color: hsl(38 60% 18%) !important; }
+.dark .bg-amber-100  { background-color: hsl(38 65% 22%) !important; }
+
+.dark .bg-green-50   { background-color: hsl(142 45% 16%) !important; }
+.dark .bg-green-100  { background-color: hsl(142 50% 20%) !important; }
+
+.dark .bg-emerald-50 { background-color: hsl(160 45% 16%) !important; }
+.dark .bg-emerald-100 { background-color: hsl(160 50% 20%) !important; }
+
+.dark .bg-red-50     { background-color: hsl(0 50% 20%) !important; }
+.dark .bg-red-100    { background-color: hsl(0 55% 24%) !important; }
+
+.dark .bg-purple-50  { background-color: hsl(270 45% 22%) !important; }
+.dark .bg-purple-100 { background-color: hsl(270 50% 26%) !important; }
+
+.dark .bg-orange-50  { background-color: hsl(25 60% 20%) !important; }
+.dark .bg-orange-100 { background-color: hsl(25 65% 24%) !important; }
+
+.dark .bg-pink-50    { background-color: hsl(330 45% 22%) !important; }
+.dark .bg-pink-100   { background-color: hsl(330 50% 26%) !important; }
+
+/* Lift dark text variants used alongside the tints to readable light shades.
+   Tailwind's text-{color}-700/800 are too dark on the new dark tints. */
+.dark .text-blue-700,    .dark .text-blue-800,    .dark .text-blue-900    { color: hsl(210 95% 78%) !important; }
+.dark .text-yellow-700,  .dark .text-yellow-800,  .dark .text-yellow-900  { color: hsl(45 90% 70%) !important; }
+.dark .text-amber-700,   .dark .text-amber-800,   .dark .text-amber-900   { color: hsl(38 90% 70%) !important; }
+.dark .text-green-600,   .dark .text-green-700,   .dark .text-green-800   { color: hsl(142 65% 65%) !important; }
+.dark .text-emerald-600, .dark .text-emerald-700, .dark .text-emerald-800 { color: hsl(160 65% 65%) !important; }
+.dark .text-red-600,     .dark .text-red-700,     .dark .text-red-800     { color: hsl(0 85% 75%) !important; }
+.dark .text-purple-700,  .dark .text-purple-800,  .dark .text-purple-900  { color: hsl(270 85% 78%) !important; }
+.dark .text-orange-700,  .dark .text-orange-800,  .dark .text-orange-900  { color: hsl(25 90% 70%) !important; }
+.dark .text-gray-500,    .dark .text-gray-600,    .dark .text-gray-700    { color: hsl(0 0% 70%) !important; }
+.dark .text-gray-800,    .dark .text-gray-900                              { color: hsl(0 0% 88%) !important; }
+
+/* Light borders used on info banners — soften to match new tinted surfaces */
+.dark .border-blue-200   { border-color: hsl(210 40% 32%) !important; }
+.dark .border-yellow-200 { border-color: hsl(45 45% 32%) !important; }
+.dark .border-amber-200, .dark .border-amber-300 { border-color: hsl(38 45% 32%) !important; }
+.dark .border-green-200  { border-color: hsl(142 35% 28%) !important; }
+.dark .border-red-200    { border-color: hsl(0 40% 32%) !important; }
+.dark .border-purple-200 { border-color: hsl(270 35% 32%) !important; }
+.dark .border-gray-200, .dark .border-gray-300 { border-color: hsl(0 0% 22%) !important; }
+
+/* Smooth theme transition for key surfaces */
+.dark aside,
+.dark header,
+.dark [class*="rounded-lg"] {
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Certificate page: force light mode regardless of app theme.
+   The certificate must look identical on screen, in print, and as PDF. */
+.dark [data-print-root],
+.dark [data-print-root] * {
+  color-scheme: light;
+}
+
+.dark [data-print-root] .bg-white {
+  background-color: #ffffff !important;
+  color: inherit !important;
+}
+
+.dark [data-print-root] .text-gray-500,
+.dark [data-print-root] .text-gray-600,
+.dark [data-print-root] .text-gray-700,
+.dark [data-print-root] .text-gray-800,
+.dark [data-print-root] .text-gray-900 {
+  color: #4b5563 !important;
+}
+
+.dark [data-print-root] .border-gray-200,
+.dark [data-print-root] .border-gray-300 {
+  border-color: #e5e7eb !important;
+}
+
+.dark [data-print-root] .bg-gray-50  { background-color: #f9fafb !important; }
+.dark [data-print-root] .bg-gray-100 { background-color: #f3f4f6 !important; }
+
+.dark [data-print-root] .bg-gray-900 {
+  background-color: #111827 !important;
+  color: #ffffff !important;
+}
+.dark [data-print-root] .hover\:bg-gray-700:hover {
+  background-color: #374151 !important;
+}
